@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects. Old site paths go to their new homes.
+/contact      /start      301
+/contact/     /start      301
+# When self-serve sign-up is live, send the trial button straight to it, e.g.:
+# /start      https://app.juncta.ai/signup   302

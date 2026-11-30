@@ -1,0 +1,43 @@
+title: Start your Juncta trial
+description: Start a 30-day Juncta trial. We set up your firm's way of running a job with you on day one.
+nav: start
+---
+<section class="hero solo">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">30-day trial · £40 per user per month after that</p>
+      <h1>Start your trial.</h1>
+      <p class="lead">Tell us who you are. We'll set up your Juncta and send your invite, usually within one working day. Then we'll spend your first session getting your way of running a job into it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <form class="form" id="start-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="816bf122-bfd9-4708-a030-068739f61a81">
+      <input type="hidden" name="subject" value="Juncta trial request">
+      <input type="hidden" name="from_name" value="juncta.ai">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="organisation">Firm or company</label><input id="organisation" name="organisation" autocomplete="organization"></div>
+        <div class="field"><label for="lane">I'm…</label>
+          <select id="lane" name="lane">
+            <option>Firm</option>
+            <option>Project manager</option>
+            <option>Team</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="size">How many people run client jobs?</label><input id="size" name="size" inputmode="numeric" placeholder="For example, 6"></div>
+      <div class="field"><label for="message">What kind of jobs do you run? (optional)</label><textarea id="message" name="message" rows="4" placeholder="Architecture, engineering, a consultancy, a PRINCE2 programme…"></textarea></div>
+      <div><button class="btn" type="submit">Start my trial</button></div>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="note">Already have an invite? <a href="https://app.juncta.ai">Sign in</a>.</p>
+    </form>
+  </div>
+</section>
