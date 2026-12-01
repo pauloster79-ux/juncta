@@ -4,7 +4,7 @@
 Each file in src/pages/ is a page body. Its first lines are settings:
     title: ...
     description: ...
-    nav: home | pm | sectors | pricing | security | start
+    nav: home | firms | pm | pmo | sectors | pricing | security | start
     ---
 The shared header and footer are wrapped around it and the result is written
 to site/<name>.html. Run:  python3 build.py
@@ -20,8 +20,8 @@ LOGO = ('<svg width="30" height="14" viewBox="0 0 24.92 11.76" aria-hidden="true
         '<path d="M0,0H11.76V4.116H8.232V7.644H11.76V11.76H0Z" fill="#F0855C"/>'
         '<path d="M13.16,0V4.116H16.688V0H24.92V11.76H16.688V7.644H13.16V11.76Z" fill="#F0855C"/></svg>')
 
-NAV = [("home", "index.html", "For firms"), ("pm", "project-managers.html", "For project managers"),
-       ("sectors", "sectors.html", "Sectors"), ("pricing", "pricing.html", "Pricing"),
+NAV = [("firms", "client-projects.html", "Client projects"), ("pm", "project-managers.html", "Project managers"),
+       ("pmo", "pmo.html", "Portfolios"), ("pricing", "pricing.html", "Pricing"),
        ("security", "security.html", "Security")]
 
 HEAD = """<!doctype html>
@@ -66,12 +66,13 @@ FOOT = """</main>
   <div class="wrap">
     <div>
       <a class="brand" href="index.html" aria-label="Juncta home">{logo}<span class="wordmark">JUNCTA</span></a>
-      <p class="line">Your AI project manager. It knows how your firm works.</p>
+      <p class="line">The project mind. Tell it what happened. Ask it where things stand.</p>
     </div>
     <div>
       <ul>
-        <li><a href="index.html">For firms</a></li>
+        <li><a href="client-projects.html">For client projects</a></li>
         <li><a href="project-managers.html">For project managers</a></li>
+        <li><a href="pmo.html">For portfolios</a></li>
         <li><a href="sectors.html">Sectors</a></li>
       </ul>
     </div>
@@ -83,9 +84,16 @@ FOOT = """</main>
         <li><a href="https://app.juncta.ai">Sign in</a></li>
       </ul>
     </div>
+    <div>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="start.html?for=security">Contact</a></li>
+      </ul>
+    </div>
     <div class="small">
-      <span>© {year} Juncta. Part of Holwen.</span>
-      <span>The people, firms and figures in the examples are made up.</span>
+      <span>© {year} Juncta. Part of Holwen. <em class="gap">Registered name, company number and address to fill.</em></span>
+      <span>The people, companies and figures in the examples are made up.</span>
     </div>
   </div>
 </footer>
@@ -107,7 +115,7 @@ def build():
             '      <a href="{h}"{c}>{t}</a>'.format(h=h, t=t, c=' aria-current="page"' if k == key else "")
             for k, h, t in NAV)
         slug = "" if f.stem == "index" else f.stem
-        startq = "?for=pm" if key == "pm" else ""
+        startq = {"pm": "?for=pm", "pmo": "?for=pmo", "firms": "?for=firm", "sectors": "?for=firm"}.get(key, "")
         html = (HEAD.format(title=m["title"], description=m["description"], canonical=f"{DOMAIN}/{slug}",
                             domain=DOMAIN, logo=LOGO, navlinks=links, startq=startq)
                 + body.strip() + "\n"

@@ -4,9 +4,11 @@ The marketing site for juncta.ai. Plain HTML, CSS and a little JavaScript. No fr
 
 ```
 site/          what gets deployed (Cloudflare Pages output folder)
-  index.html             For firms (the founder home page)
+  index.html             Home: "The project mind." and the three doors
+  client-projects.html   For companies that run client projects (the founder page)
   project-managers.html  For interim, freelance and contract PMs
-  sectors.html           Seven sectors, one promise
+  pmo.html               For PMO and delivery leads
+  sectors.html           Seven sectors, one promise (linked from the client-projects page)
   pricing.html           £40 per user per month
   security.html          How client data is looked after
   start.html             Trial request form (Web3Forms, same key as the old site)
@@ -24,8 +26,8 @@ Edit a file in `src/pages/`, then run `python3 build.py`. It rewrites the pages 
 
 ## Adding the first film
 
-1. Put the MP4 at `site/media/first-film.mp4` (and a still at `site/media/first-film.jpg` if you have one).
-2. In `src/pages/index.html`, set `data-film="media/first-film.mp4"` (and `data-poster="media/first-film.jpg"`) on the `<section class="film">`.
+1. Put the MP4 at `site/media/juncta-project-mind.mp4` (and a still at `site/media/juncta-project-mind.jpg` if you have one).
+2. In `src/pages/index.html`, set `data-film="media/juncta-project-mind.mp4"` (and `data-poster="media/juncta-project-mind.jpg"`) on the `<section class="film">`.
 3. Run `python3 build.py`, commit, push.
 
 Until a film is set, the slot is hidden on juncta.ai and shown as a marked placeholder everywhere else (previews), or on the live site with `?slots`.

@@ -226,6 +226,25 @@ a.card:hover{border-color:var(--muted)}
 /* the mind canvas (project managers page) */
 #mind{display:block;width:100%;aspect-ratio:1/.86}
 
+/* home: doors, verbs, what it holds in mind */
+a.card{text-decoration:none;transition:border-color .15s}
+a.card:hover{border-color:var(--muted)}
+.doors .card{align-content:start}
+.doors .card h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.015em}
+.vs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.verbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.verbs li{border-top:2px solid var(--line);padding-top:14px;display:grid;gap:8px;align-content:start}
+.verbs li:first-child,.verbs li:last-child{border-top-color:var(--accent)}
+.verbs b{font-size:1.2rem;font-weight:600;letter-spacing:-.015em}
+.verbs p{font-size:15px}
+.verbs span{font-size:14.5px;color:var(--muted)}
+.knows{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:minmax(0,.6fr) repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.knows div{display:grid;gap:8px;justify-items:start}
+.knows p:not(.tag){font-size:15px;color:var(--muted)}
+.close .chips{margin-top:8px}
+@media (max-width:920px){.verbs{grid-template-columns:repeat(2,minmax(0,1fr))}.vs.two,.knows{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.verbs{grid-template-columns:minmax(0,1fr)}}
+
 /* close */
 .close{border-top:1px solid var(--line)}
 .close .wrap{padding-block:96px;display:grid;gap:18px;justify-items:start}
@@ -260,3 +279,33 @@ a.card:hover{border-color:var(--muted)}
   .days{grid-template-columns:minmax(0,1fr)}
   .btn{padding:12px 16px}
 }
+
+#mind[data-plain]{aspect-ratio:1/.72;max-width:680px;margin-inline:auto}
+.three .wrap{padding-block:36px}
+
+/* scenes drawn like the product: a plain thread, no cards and no accent borders */
+.scene{background:none;border:0;border-radius:0;padding:16px 0 0;border-top:1px solid var(--line);gap:18px}
+.hero .scene{box-shadow:none}
+.talk{gap:16px}
+.msg{max-width:100%;gap:4px}
+.msg .who{font-family:var(--sans,inherit);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg)}
+.msg.me{justify-self:end;max-width:88%}
+.msg.me p{background:rgba(255,255,255,.075);border:0;border-radius:14px;padding:10px 15px;font-weight:400}
+.msg.me .who{font-weight:500;color:var(--muted)}
+.msg.j p{background:none;border:0;border-radius:0;padding:0;font-size:16.5px;line-height:1.5}
+.msg.j .who{font-family:var(--mono);font-size:12.5px;font-weight:600;text-transform:lowercase;color:var(--fg)}
+.k::before{border-radius:0;transform:rotate(45deg) scale(.82)}
+.k.data::before{transform:none;border-radius:1px}
+.k.people::before{transform:none;border-radius:50%}
+@media (max-width:920px){.scene{padding:14px 0 0}}
+
+/* drafts: a gap still to be filled in. Must not go live. */
+.gap{font-style:normal;color:var(--accent)!important;border:1px dashed var(--accent);border-radius:6px;padding:2px 8px;display:inline-block}
+p.gap{padding:10px 14px;max-width:60em}
+.log{display:grid}
+.log article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding-block:22px;align-items:start}
+.log h3{font-size:1.2rem;font-weight:600;letter-spacing:-.015em}
+.log p:not(.tag){color:var(--muted);margin-top:6px;max-width:44em}
+@media (max-width:720px){.log article{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+@media (min-width:921px){.foot .wrap{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,.5fr))}}
