@@ -71,7 +71,7 @@
   var ctx = cv.getContext('2d'), plain = cv.hasAttribute('data-plain');
   var WORDS = ['deliverable','risk','milestone','dependency','approval','budget','sponsor','tolerance','stage'];
   var SRC = [['Plans','d'],['Budgets','d'],['Contracts','d'],['Method','p'],['Approvals','p'],['Calls','c'],['Documents','c'],['People','c']];
-  if(plain){ WORDS=[]; SRC=[]; }
+  if(plain){ WORDS=[]; SRC=[['People','c'],['Process','p'],['Data','d']]; }
   var N = 120, pts = [], links = [], nb = [], lab = {}, i, j;
   for(i=0;i<N;i++){ var y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), a=i*2.399963; pts.push({x:Math.cos(a)*r,y:y,z:Math.sin(a)*r}); nb.push([]); }
   var seen = {};
@@ -88,20 +88,20 @@
   var fcol={}, pulses=[], inflow=[], flash={}, t0=null, last=0, nextIn=.6, nextPulse=1.2, running=false, raf=0;
   function bez(a,b,c,d,u){ var v=1-u; return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d; }
   function draw(t, dt){
-    var fs = W < 430 ? 10 : 11; ctx.font = '500 '+fs+'px "Geist Mono", ui-monospace, monospace'; ctx.textBaseline='middle';
+    var fs = plain ? (W < 430 ? 12 : 14) : (W < 430 ? 10 : 11); ctx.font = '500 '+fs+'px "Geist Mono", ui-monospace, monospace'; ctx.textBaseline='middle';
     var maxTw=0; SRC.forEach(function(s){ maxTw=Math.max(maxTw, ctx.measureText(s[0].toUpperCase()).width); });
     var reveal = reduce ? 1 : Math.min(1, .12 + t/2.8);
-    var cx=plain?W*.5:W*.64, cy=H*.5, R=plain?Math.min(W,H)*.42:Math.max(40, Math.min(W*.33, H*.46)), RS=R*.8;
+    var cx=plain?W*.63:W*.64, cy=H*.5, R=plain?Math.min(W*.36,H*.42):Math.max(40, Math.min(W*.33, H*.46)), RS=R*.8;
     var ay = reduce ? .7 : t*.14, ax=.34, ca=Math.cos(ay), sa=Math.sin(ay), cb=Math.cos(ax), sb=Math.sin(ax);
     var P = pts.map(function(p){ var x=p.x*ca+p.z*sa, z=-p.x*sa+p.z*ca, y=p.y*cb-z*sb; z=p.y*sb+z*cb; var s=2.7/(2.7-z); return {x:cx+x*R*s*.8, y:cy+y*R*s*.8, d:(z+1)/2}; });
     ctx.clearRect(0,0,W,H);
     var curves = SRC.map(function(s,n){
-      var name=s[0].toUpperCase(), tw=ctx.measureText(name).width, sy=H*(.1+n*.114), x0=tw+19, x3=cx-RS*.93, y3=cy+(sy-cy)*.42;
+      var name=s[0].toUpperCase(), tw=ctx.measureText(name).width, sy=plain?H*(.3+n*.2):H*(.1+n*.114), x0=tw+19, x3=cx-RS*.93, y3=cy+(sy-cy)*.42;
       return {name:name,col:KC[s[1]],gx:tw+10,gy:sy,x0:x0,y0:sy,x1:x0+(x3-x0)*.55,y1:sy,x2:x0+(x3-x0)*.45,y2:y3,x3:x3,y3:y3};
     });
     curves.forEach(function(c){
-      ctx.globalAlpha=1; ctx.textAlign='left'; ctx.fillStyle=C.muted; ctx.fillText(c.name,0,c.gy);
-      ctx.fillStyle=c.col; ctx.beginPath(); ctx.arc(c.gx,c.gy,2.8,0,6.2832); ctx.fill();
+      ctx.globalAlpha=1; ctx.textAlign='left'; ctx.fillStyle=plain?c.col:C.muted; ctx.fillText(c.name,0,c.gy);
+      ctx.fillStyle=c.col; ctx.beginPath(); ctx.arc(c.gx,c.gy,plain?4:2.8,0,6.2832); ctx.fill();
       ctx.strokeStyle=C.muted; ctx.lineWidth=1; ctx.globalAlpha=.34*Math.min(1,.12+t/2.8+(reduce?1:0));
       ctx.beginPath(); ctx.moveTo(c.x0,c.y0); ctx.bezierCurveTo(c.x1,c.y1,c.x2,c.y2,c.x3,c.y3); ctx.stroke();
     });
@@ -115,7 +115,7 @@
       var p=P[i], word=lab[i]; if(i/N > reveal) continue;
       var f = flash[i] ? Math.max(0, 1-(t-flash[i])/1.1) : 0;
       ctx.globalAlpha = word ? .35+.65*p.d : .16+.6*p.d*p.d;
-      ctx.fillStyle = (word||f>0) ? (plain&&fcol[i]||C.accent) : C.fg;
+      ctx.fillStyle = (plain&&fcol[i]) ? fcol[i] : (word||f>0) ? C.accent : C.fg; if(plain&&fcol[i]) ctx.globalAlpha=.45+.55*p.d;
       ctx.beginPath(); ctx.arc(p.x,p.y,(word?2.1:1.1)+1.5*p.d+f*1.6,0,6.2832); ctx.fill();
       if(word && p.d>.58){ var al=Math.min(1,(p.d-.58)/.22), tw2=ctx.measureText(word).width; ctx.globalAlpha=al*.82; ctx.fillStyle=C.bg; ctx.fillRect(p.x+7,p.y-8,tw2+8,16); ctx.globalAlpha=al; ctx.fillStyle=C.fg; ctx.fillText(word,p.x+11,p.y+.5); }
     }
@@ -127,11 +127,11 @@
       if(fl.u<1) return true;
       var c=curves[fl.s], best=0, bd=1e9;
       for(var n=0;n<N;n++){ var dd=(P[n].x-c.x3)*(P[n].x-c.x3)+(P[n].y-c.y3)*(P[n].y-c.y3)+(1-P[n].d)*900; if(dd<bd){bd=dd;best=n;} }
-      flash[best]=t; pulses.push({a:best,b:nb[best][Math.floor(Math.random()*nb[best].length)],u:0,hops:5,col:c.col}); return false;
+      flash[best]=t; fcol[best]=c.col; pulses.push({a:best,b:nb[best][Math.floor(Math.random()*nb[best].length)],u:0,hops:5,col:c.col}); return false;
     });
     pulses.forEach(function(pu){ pu.u += dt*1.7; if(pu.u>=1){ pu.hops--; flash[pu.b]=t; fcol[pu.b]=pu.col; var o=nb[pu.b].filter(function(n){return n!==pu.a;}); var nx=o.length?o[Math.floor(Math.random()*o.length)]:pu.a; pu.a=pu.b; pu.b=nx; pu.u=0; } });
     pulses = pulses.filter(function(pu){ return pu.hops>0; });
-    if(!plain && t>nextIn){ inflow.push({s:Math.floor(Math.random()*SRC.length),u:0}); nextIn=t+.45+Math.random()*.7; }
+    if(t>nextIn){ inflow.push({s:Math.floor(Math.random()*SRC.length),u:0}); nextIn=t+.45+Math.random()*.7; }
     if(t>nextPulse && pulses.length<(plain?10:7)){ var s0=Math.floor(Math.random()*N); pulses.push({a:s0,b:nb[s0][0],u:0,hops:plain?6:4,col:plain?[C.people,C.accent,C.data][Math.floor(Math.random()*3)]:C.accent}); nextPulse=t+(plain?.35:.7)+Math.random()*(plain?.5:1); }
   }
   function frame(now){ if(t0===null){t0=now;last=now;} var dt=Math.min(.05,(now-last)/1000); last=now; draw((now-t0)/1000, dt); if(running) raf=requestAnimationFrame(frame); }
