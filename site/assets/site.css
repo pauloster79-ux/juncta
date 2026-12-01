@@ -298,3 +298,14 @@ a.card:hover{border-color:var(--muted)}
 .k.data::before{transform:none;border-radius:1px}
 .k.people::before{transform:none;border-radius:50%}
 @media (max-width:920px){.scene{padding:14px 0 0}}
+
+/* drafts: a gap still to be filled in. Must not go live. */
+.gap{font-style:normal;color:var(--accent)!important;border:1px dashed var(--accent);border-radius:6px;padding:2px 8px;display:inline-block}
+p.gap{padding:10px 14px;max-width:60em}
+.log{display:grid}
+.log article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding-block:22px;align-items:start}
+.log h3{font-size:1.2rem;font-weight:600;letter-spacing:-.015em}
+.log p:not(.tag){color:var(--muted);margin-top:6px;max-width:44em}
+@media (max-width:720px){.log article{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+@media (min-width:921px){.foot .wrap{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,.5fr))}}

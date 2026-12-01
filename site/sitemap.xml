@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://juncta.ai/about</loc></url>
   <url><loc>https://juncta.ai/client-projects</loc></url>
   <url><loc>https://juncta.ai/</loc></url>
   <url><loc>https://juncta.ai/pmo</loc></url>
@@ -8,4 +9,5 @@
   <url><loc>https://juncta.ai/sectors</loc></url>
   <url><loc>https://juncta.ai/security</loc></url>
   <url><loc>https://juncta.ai/start</loc></url>
+  <url><loc>https://juncta.ai/whats-new</loc></url>
 </urlset>

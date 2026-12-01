@@ -84,8 +84,15 @@ FOOT = """</main>
         <li><a href="https://app.juncta.ai">Sign in</a></li>
       </ul>
     </div>
+    <div>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="start.html?for=security">Contact</a></li>
+      </ul>
+    </div>
     <div class="small">
-      <span>© {year} Juncta. Part of Holwen.</span>
+      <span>© {year} Juncta. Part of Holwen. <em class="gap">Registered name, company number and address to fill.</em></span>
       <span>The people, companies and figures in the examples are made up.</span>
     </div>
   </div>
