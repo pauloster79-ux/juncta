@@ -52,7 +52,7 @@
   if(form){
     var st = document.getElementById('form-status');
     var who = new URLSearchParams(location.search).get('for');
-    if(who && form.elements.lane){ form.elements.lane.value = who === 'pm' ? 'Project manager' : who === 'team' ? 'Team' : 'Firm'; }
+    if(who && form.elements.lane){ form.elements.lane.value = who === 'pm' ? 'Project manager' : (who === 'pmo' || who === 'team') ? 'PMO' : 'Client projects'; }
     form.addEventListener('submit', function(e){
       e.preventDefault();
       st.className = 'status'; st.textContent = 'Sending…';

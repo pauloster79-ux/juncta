@@ -226,6 +226,25 @@ a.card:hover{border-color:var(--muted)}
 /* the mind canvas (project managers page) */
 #mind{display:block;width:100%;aspect-ratio:1/.86}
 
+/* home: doors, verbs, what it holds in mind */
+a.card{text-decoration:none;transition:border-color .15s}
+a.card:hover{border-color:var(--muted)}
+.doors .card{align-content:start}
+.doors .card h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.015em}
+.vs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.verbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.verbs li{border-top:2px solid var(--line);padding-top:14px;display:grid;gap:8px;align-content:start}
+.verbs li:first-child,.verbs li:last-child{border-top-color:var(--accent)}
+.verbs b{font-size:1.2rem;font-weight:600;letter-spacing:-.015em}
+.verbs p{font-size:15px}
+.verbs span{font-size:14.5px;color:var(--muted)}
+.knows{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:minmax(0,.6fr) repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.knows div{display:grid;gap:8px;justify-items:start}
+.knows p:not(.tag){font-size:15px;color:var(--muted)}
+.close .chips{margin-top:8px}
+@media (max-width:920px){.verbs{grid-template-columns:repeat(2,minmax(0,1fr))}.vs.two,.knows{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.verbs{grid-template-columns:minmax(0,1fr)}}
+
 /* close */
 .close{border-top:1px solid var(--line)}
 .close .wrap{padding-block:96px;display:grid;gap:18px;justify-items:start}

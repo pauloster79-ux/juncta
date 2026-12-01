@@ -3,3 +3,5 @@
 /contact/     /start      301
 # When self-serve sign-up is live, send the trial button straight to it, e.g.:
 # /start      https://app.juncta.ai/signup   302
+/firms        /client-projects   301
+/for-firms    /client-projects   301
