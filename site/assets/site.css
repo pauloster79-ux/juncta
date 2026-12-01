@@ -282,3 +282,19 @@ a.card:hover{border-color:var(--muted)}
 
 #mind[data-plain]{aspect-ratio:1/1;max-width:540px;margin-inline:auto}
 .three .wrap{padding-block:36px}
+
+/* scenes drawn like the product: a plain thread, no cards and no accent borders */
+.scene{background:none;border:0;border-radius:0;padding:16px 0 0;border-top:1px solid var(--line);gap:18px}
+.hero .scene{box-shadow:none}
+.talk{gap:16px}
+.msg{max-width:100%;gap:4px}
+.msg .who{font-family:var(--sans,inherit);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg)}
+.msg.me{justify-self:end;max-width:88%}
+.msg.me p{background:rgba(255,255,255,.075);border:0;border-radius:14px;padding:10px 15px;font-weight:400}
+.msg.me .who{font-weight:500;color:var(--muted)}
+.msg.j p{background:none;border:0;border-radius:0;padding:0;font-size:16.5px;line-height:1.5}
+.msg.j .who{font-family:var(--mono);font-size:12.5px;font-weight:600;text-transform:lowercase;color:var(--fg)}
+.k::before{border-radius:0;transform:rotate(45deg) scale(.82)}
+.k.data::before{transform:none;border-radius:1px}
+.k.people::before{transform:none;border-radius:50%}
+@media (max-width:920px){.scene{padding:14px 0 0}}
