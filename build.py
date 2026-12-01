@@ -21,7 +21,7 @@ LOGO = ('<svg width="30" height="14" viewBox="0 0 24.92 11.76" aria-hidden="true
         '<path d="M13.16,0V4.116H16.688V0H24.92V11.76H16.688V7.644H13.16V11.76Z" fill="#F0855C"/></svg>')
 
 NAV = [("firms", "client-projects.html", "Client projects"), ("pm", "project-managers.html", "Project managers"),
-       ("pmo", "pmo.html", "PMOs"), ("pricing", "pricing.html", "Pricing"),
+       ("pmo", "pmo.html", "Portfolios"), ("pricing", "pricing.html", "Pricing"),
        ("security", "security.html", "Security")]
 
 HEAD = """<!doctype html>
@@ -72,7 +72,7 @@ FOOT = """</main>
       <ul>
         <li><a href="client-projects.html">For client projects</a></li>
         <li><a href="project-managers.html">For project managers</a></li>
-        <li><a href="pmo.html">For PMOs</a></li>
+        <li><a href="pmo.html">For portfolios</a></li>
         <li><a href="sectors.html">Sectors</a></li>
       </ul>
     </div>

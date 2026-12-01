@@ -280,7 +280,7 @@ a.card:hover{border-color:var(--muted)}
   .btn{padding:12px 16px}
 }
 
-#mind[data-plain]{aspect-ratio:1/.8;max-width:620px;margin-inline:auto}
+#mind[data-plain]{aspect-ratio:1/.72;max-width:680px;margin-inline:auto}
 .three .wrap{padding-block:36px}
 
 /* scenes drawn like the product: a plain thread, no cards and no accent borders */
