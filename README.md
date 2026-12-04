@@ -46,3 +46,15 @@ juncta.ai's DNS is already on Cloudflare.
 4. Custom domains → add `juncta.ai` and `www.juncta.ai`. If the old site's Pages project still holds those domains, remove them from the old project first.
 
 Every push to `main` then redeploys the site. Other branches get preview links.
+
+## Guides, templates and the free tool (SEO)
+
+Pages written to be found in search and quoted by AI answers. Each is a normal page in `src/pages/` with `type: guide` (or `type: tool`) in its settings; `build.py` then adds Article / WebApplication and FAQPage structured data, built from the `<details>` questions on the page.
+
+- `guides.html`: index
+- `project-status-report-template`, `prince2-highlight-report-template`, `portfolio-status-report-template`, `raid-log-template`, `change-request-template`, `project-handover-checklist`, `project-delivery-playbook`
+- `change-impact-calculator` (script `site/assets/change-tool.js`) and `playbook-builder` (`site/assets/playbook-tool.js`): browser-only demos of Juncta working out a change and running discovery
+- `status-report-generator`: free tool, script in `site/assets/report-tool.js`, runs in the browser only (localStorage), sends GA events `tool_example`, `tool_copy_text`, `tool_copy_html`, `tool_print` when GA is on
+- `site/llms.txt`: plain summary of Juncta and the guides for AI crawlers
+
+After deploying, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools (Bing feeds ChatGPT search).
