@@ -9,7 +9,7 @@ Each file in src/pages/ is a page body. Its first lines are settings:
 The shared header and footer are wrapped around it and the result is written
 to site/<name>.html. Run:  python3 build.py
 """
-import pathlib, re, datetime
+import pathlib, re, datetime, json, html as htmllib
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src" / "pages"
@@ -74,6 +74,8 @@ FOOT = """</main>
         <li><a href="project-managers.html">For project managers</a></li>
         <li><a href="pmo.html">For portfolios</a></li>
         <li><a href="sectors.html">Sectors</a></li>
+        <li><a href="guides.html">Guides and templates</a></li>
+        <li><a href="status-report-generator.html">Free status report tool</a></li>
       </ul>
     </div>
     <div>
@@ -103,6 +105,31 @@ FOOT = """</main>
 """
 
 
+def _text(fragment):
+    return htmllib.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def schema(m, body, url):
+    """JSON-LD for guides and the tool: the page itself, plus an FAQPage built
+    from the <details> questions in the page, so search and AI answers can quote them."""
+    org = {"@type": "Organization", "name": "Juncta", "url": DOMAIN}
+    graph = []
+    if m.get("type") == "tool":
+        graph.append({"@type": "WebApplication", "name": m.get("headline", m["title"]), "url": url,
+                      "description": m["description"], "applicationCategory": "BusinessApplication",
+                      "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": True,
+                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": org})
+    else:
+        graph.append({"@type": "Article", "headline": m.get("headline", m["title"]), "description": m["description"],
+                      "url": url, "datePublished": m.get("published", ""), "dateModified": m.get("updated", m.get("published", "")),
+                      "author": org, "publisher": org, "inLanguage": "en-GB"})
+    qa = re.findall(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", body, re.S)
+    if qa:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": _text(q), "acceptedAnswer": {"@type": "Answer", "text": _text(a)}} for q, a in qa]})
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+
+
 def build():
     pages = []
     for f in sorted(SRC.glob("*.html")):
@@ -120,6 +147,8 @@ def build():
                             domain=DOMAIN, logo=LOGO, navlinks=links, startq=startq)
                 + body.strip() + "\n"
                 + FOOT.format(logo=LOGO, year=datetime.date.today().year))
+        if m.get("type") in ("guide", "tool"):
+            html = html.replace("</head>", schema(m, body, f"{DOMAIN}/{slug}") + "\n</head>", 1)
         if f.stem == "404":  # served at any path, so anchor relative links to the root
             html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1)
         (OUT / f.name).write_text(html)

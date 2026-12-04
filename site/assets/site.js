@@ -198,3 +198,28 @@
   if('IntersectionObserver' in window && !reduce) new IntersectionObserver(function(es){ es[0].isIntersecting && !document.hidden ? go() : halt(); },{threshold:.05}).observe(cv);
   document.addEventListener('visibilitychange', function(){ if(document.hidden) halt(); else if(!reduce) go(); });
 })();
+
+/* guides: copy a template, download a CSV */
+(function(){
+  function flash(b, t){ var o = b.textContent; b.textContent = t; setTimeout(function(){ b.textContent = o; }, 1600); }
+  [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.getAttribute('data-copy')); if(!el) return;
+      var txt = el.innerText;
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ flash(b, 'Copied'); }, function(){
+        var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); flash(b, 'Selected, press Ctrl+C');
+      });
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-csv]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-csv')); if(!t) return;
+      var rows = [].slice.call(t.querySelectorAll('tr')).map(function(tr){
+        return [].slice.call(tr.children).map(function(c){ return '"' + c.innerText.replace(/"/g,'""') + '"'; }).join(',');
+      });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\r\n')], {type:'text/csv'}));
+      a.download = b.getAttribute('data-name') || 'template.csv'; document.body.appendChild(a); a.click(); a.remove();
+    });
+  });
+})();

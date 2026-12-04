@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAID log template and example: risks, assumptions, issues, dependencies · Juncta</title>
+<meta name="description" content="A free RAID log template you can download as a spreadsheet, with an example row for each of risks, assumptions, issues and dependencies, the columns that matter, and how to keep it alive after week one.">
+<meta name="theme-color" content="#17191D">
+<link rel="canonical" href="https://juncta.ai/raid-log-template">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juncta">
+<meta property="og:title" content="RAID log template and example: risks, assumptions, issues, dependencies · Juncta">
+<meta property="og:description" content="A free RAID log template you can download as a spreadsheet, with an example row for each of risks, assumptions, issues and dependencies, the columns that matter, and how to keep it alive after week one.">
+<meta property="og:url" content="https://juncta.ai/raid-log-template">
+<meta property="og:image" content="https://juncta.ai/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "RAID log template and example", "description": "A free RAID log template you can download as a spreadsheet, with an example row for each of risks, assumptions, issues and dependencies, the columns that matter, and how to keep it alive after week one.", "url": "https://juncta.ai/raid-log-template", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Juncta", "url": "https://juncta.ai"}, "publisher": {"@type": "Organization", "name": "Juncta", "url": "https://juncta.ai"}, "inLanguage": "en-GB"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does RAID stand for in project management?", "acceptedAnswer": {"@type": "Answer", "text": "Risks, Assumptions, Issues and Dependencies. Some teams use Decisions in place of Dependencies, or track both."}}, {"@type": "Question", "name": "What is the difference between a risk and an issue?", "acceptedAnswer": {"@type": "Answer", "text": "A risk is something that might happen. An issue is something that has happened and needs dealing with now. When a risk happens, it becomes an issue."}}, {"@type": "Question", "name": "What columns should a RAID log have?", "acceptedAnswer": {"@type": "Answer", "text": "At least ID, type, description, impact, likelihood (for risks), owner, action, due date, status and date raised."}}, {"@type": "Question", "name": "Who owns the RAID log?", "acceptedAnswer": {"@type": "Answer", "text": "The project manager owns the log itself. Each entry has its own owner: the person who will take the action."}}, {"@type": "Question", "name": "How often should a RAID log be reviewed?", "acceptedAnswer": {"@type": "Answer", "text": "Weekly on an active project, focusing on the highest-impact open entries, and whenever a status report is written."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Juncta home"><svg width="30" height="14" viewBox="0 0 24.92 11.76" aria-hidden="true"><path d="M0,0H11.76V4.116H8.232V7.644H11.76V11.76H0Z" fill="#F0855C"/><path d="M13.16,0V4.116H16.688V0H24.92V11.76H16.688V7.644H13.16V11.76Z" fill="#F0855C"/></svg><span class="wordmark">JUNCTA</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="client-projects.html">Client projects</a>
+      <a href="project-managers.html">Project managers</a>
+      <a href="pmo.html">Portfolios</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="security.html">Security</a>
+      <a class="btn sm" href="start.html">Start your trial</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Guide · Template · Download</p>
+      <h1>RAID log template, with an example of each.</h1>
+      <p class="lead">Risks, assumptions, issues and dependencies in one log. Download it as a spreadsheet, see a good entry for each, and keep it alive after week one.</p>
+      <p class="meta" style="margin-top:14px">Updated 4 December 2026 · 7 minute read</p>
+    </div>
+  </div>
+</section>
+
+<section class="guide">
+  <div class="wrap">
+    <article class="prose">
+      <p class="answer">A RAID log is one list of a project's Risks, Assumptions, Issues and Dependencies, each with an owner, an action and a date. A risk might happen; an issue has happened; an assumption is something you are treating as true without proof; a dependency is something you need from outside the project.</p>
+
+      <h2 id="four">The four, told apart</h2>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th></th><th>What it is</th><th>The question it answers</th><th>Turns into</th></tr></thead>
+          <tbody>
+            <tr><th>Risk</th><td>Something uncertain that would affect the project if it happened</td><td>What could go wrong, or better than planned?</td><td>An issue, if it happens</td></tr>
+            <tr><th>Assumption</th><td>Something you are planning on as true, without proof yet</td><td>What are we taking for granted?</td><td>A risk, if it starts to look shaky</td></tr>
+            <tr><th>Issue</th><td>Something that has happened and needs dealing with</td><td>What is wrong now?</td><td>A change request, if it changes scope, cost or dates</td></tr>
+            <tr><th>Dependency</th><td>Something the project needs from someone outside it, or that others need from you</td><td>What are we waiting on?</td><td>An issue, if it arrives late</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Some teams read the D as "decisions". If you do, keep a separate column for dependencies anyway: late dependencies cause more slipped dates than any other entry.</p>
+
+      <h2 id="template">The template</h2>
+      <p>These are the columns that earn their place. Download it as a CSV and open it in Excel or Google Sheets.</p>
+      <div class="tpl">
+        <div class="bar"><span class="tag">RAID log · example rows</span><button class="mini" type="button" data-csv="raid-tbl" data-name="raid-log-template.csv">Download CSV</button></div>
+        <div class="tblwrap" style="padding:4px 20px 12px">
+          <table class="tbl" id="raid-tbl">
+            <thead><tr><th>ID</th><th>Type</th><th>Description</th><th>Impact</th><th>Likelihood</th><th>Owner</th><th>Action</th><th>Due</th><th>Status</th><th>Raised</th></tr></thead>
+            <tbody>
+              <tr><td>R-01</td><td>Risk</td><td>If the client's IT team cannot provide test accounts by 3 Mar, testing will start late</td><td>High: 1 week on go-live</td><td>Medium</td><td>Priya (client)</td><td>Request accounts now; agree fallback of shared account</td><td>24 Feb</td><td>Open</td><td>10 Feb</td></tr>
+              <tr><td>A-01</td><td>Assumption</td><td>The existing data can be migrated without cleansing</td><td>High if wrong: +3 weeks</td><td>n/a</td><td>Sam</td><td>Sample 500 records to prove it</td><td>17 Feb</td><td>Testing</td><td>10 Feb</td></tr>
+              <tr><td>I-01</td><td>Issue</td><td>Design sign-off missed; sponsor on leave until 20 Feb</td><td>Medium: build start at risk</td><td>Happened</td><td>Alex</td><td>Ask sponsor's delegate to sign off; log the decision</td><td>14 Feb</td><td>Open</td><td>12 Feb</td></tr>
+              <tr><td>D-01</td><td>Dependency</td><td>Network upgrade (Facilities project) must finish before cutover</td><td>High: no cutover without it</td><td>n/a</td><td>Jo (Facilities)</td><td>Confirm their date fortnightly</td><td>28 Feb</td><td>On track</td><td>10 Feb</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 id="good">What a good entry looks like</h2>
+      <ul>
+        <li><b>Write risks as cause, event, effect.</b> "If [cause], then [event], which would [effect]." "Resourcing" is not a risk. "If the tester is moved to another client, then testing slips a week" is.</li>
+        <li><b>One owner, by name.</b> "The team" owns nothing. The owner is the person who will act, not the person who raised it.</li>
+        <li><b>An action with a date.</b> An entry without a next step is a worry, not a log entry.</li>
+        <li><b>Assumptions get tested.</b> Every assumption should have a way to prove or disprove it, and a date to do so.</li>
+        <li><b>Close things.</b> Closed entries stay in the log with the date and reason. That history is what a new project manager needs when they <a href="project-handover-checklist.html">take over</a>.</li>
+      </ul>
+
+      <h2 id="alive">Keeping it alive after week one</h2>
+      <p>Most RAID logs are thorough on day one and stale by week three. The log only stays true if updating it is part of the work, not a separate job.</p>
+      <ol>
+        <li><b>Review it in the weekly meeting,</b> top five by impact, not row by row.</li>
+        <li><b>Feed the status report from it.</b> The top three risks and issues in your <a href="project-status-report-template.html">status report</a> should come straight from the log.</li>
+        <li><b>Log it when you hear it.</b> The risk mentioned in passing on Tuesday's call is the one that turns into Friday's issue.</li>
+        <li><b>Link issues to change requests.</b> When an issue changes scope, cost or dates, raise a <a href="change-request-template.html">change request</a> and reference the issue.</li>
+      </ol>
+
+      <div class="aside">
+        <p class="tag">Where Juncta fits</p>
+        <p>With Juncta there is no log to keep up. Tell it what happened, in a message or after a call, and it records the risk, issue or dependency against the project, asks who owns it, and works out what it means for dates and cost. Ask "What could stop us hitting March?" and it answers from the record.</p>
+        <div class="actions"><a class="btn sm" href="start.html?for=pm">Start your trial</a><a class="mini" href="project-managers.html">Juncta for project managers</a></div>
+      </div>
+
+      <h2 id="faq">Questions people ask</h2>
+      <div class="faq">
+        <details><summary>What does RAID stand for in project management?</summary><p>Risks, Assumptions, Issues and Dependencies. Some teams use Decisions in place of Dependencies, or track both.</p></details>
+        <details><summary>What is the difference between a risk and an issue?</summary><p>A risk is something that might happen. An issue is something that has happened and needs dealing with now. When a risk happens, it becomes an issue.</p></details>
+        <details><summary>What columns should a RAID log have?</summary><p>At least ID, type, description, impact, likelihood (for risks), owner, action, due date, status and date raised.</p></details>
+        <details><summary>Who owns the RAID log?</summary><p>The project manager owns the log itself. Each entry has its own owner: the person who will take the action.</p></details>
+        <details><summary>How often should a RAID log be reviewed?</summary><p>Weekly on an active project, focusing on the highest-impact open entries, and whenever a status report is written.</p></details>
+      </div>
+    </article>
+    <aside class="toc" aria-label="On this page">
+      <span class="tag">On this page</span>
+      <a href="#four">The four, told apart</a>
+      <a href="#template">The template</a>
+      <a href="#good">A good entry</a>
+      <a href="#alive">Keeping it alive</a>
+      <a href="#faq">Questions</a>
+      <a class="btn sm" href="status-report-generator.html">Free report generator</a>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" aria-label="Juncta home"><svg width="30" height="14" viewBox="0 0 24.92 11.76" aria-hidden="true"><path d="M0,0H11.76V4.116H8.232V7.644H11.76V11.76H0Z" fill="#F0855C"/><path d="M13.16,0V4.116H16.688V0H24.92V11.76H16.688V7.644H13.16V11.76Z" fill="#F0855C"/></svg><span class="wordmark">JUNCTA</span></a>
+      <p class="line">The project mind. Tell it what happened. Ask it where things stand.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="client-projects.html">For client projects</a></li>
+        <li><a href="project-managers.html">For project managers</a></li>
+        <li><a href="pmo.html">For portfolios</a></li>
+        <li><a href="sectors.html">Sectors</a></li>
+        <li><a href="guides.html">Guides and templates</a></li>
+        <li><a href="status-report-generator.html">Free status report tool</a></li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="start.html">Start your trial</a></li>
+        <li><a href="https://app.juncta.ai">Sign in</a></li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="start.html?for=security">Contact</a></li>
+      </ul>
+    </div>
+    <div class="small">
+      <span>© 2026 Juncta. Part of Holwen. <em class="gap">Registered name, company number and address to fill.</em></span>
+      <span>The people, companies and figures in the examples are made up.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

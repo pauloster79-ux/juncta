@@ -1,0 +1,25 @@
+# Juncta
+
+> Juncta is "the project mind": an AI project manager that everyone on a project talks to. Tell it what happened and it keeps the project record; ask it where things stand and it answers from that record. It applies the way your company runs projects (its playbook, or a method such as PRINCE2), works out what a change means for dates, cost and people before anyone agrees to it, and drafts reports in your format. £40 per user per month, 30-day trial. Part of Holwen.
+
+## Who it is for
+- [Client projects](https://juncta.ai/client-projects): founders and owners of companies that deliver projects for clients (architecture, engineering, consultancy, agencies, construction)
+- [Project managers](https://juncta.ai/project-managers): interim, freelance and contract project managers; a second project manager's mind in your corner
+- [Portfolios](https://juncta.ai/pmo): organisations running many projects of their own; PMO and delivery leads
+
+## Free guides and templates
+- [Project status report template](https://juncta.ai/project-status-report-template): template, worked example, RAG definitions, common mistakes
+- [PRINCE2 highlight report template](https://juncta.ai/prince2-highlight-report-template): PRINCE2 7 layout with seven tolerances, example, highlight vs exception reports
+- [Portfolio status report template](https://juncta.ai/portfolio-status-report-template): one-page board report across many projects
+- [RAID log template](https://juncta.ai/raid-log-template): risks, assumptions, issues, dependencies, downloadable CSV
+- [Change request template](https://juncta.ai/change-request-template): costed example and how to work out impact
+- [Project handover checklist](https://juncta.ai/project-handover-checklist): 25 handover questions and a first-30-days plan for interim PMs
+- [Project delivery playbook](https://juncta.ai/project-delivery-playbook): how a founder writes down how the company runs a job
+
+## Free tool
+- [Status report generator](https://juncta.ai/status-report-generator): status report, PRINCE2 highlight report or client email, checked for common mistakes; runs in the browser
+
+## More
+- [Pricing](https://juncta.ai/pricing)
+- [Security](https://juncta.ai/security)
+- [Start a trial](https://juncta.ai/start)

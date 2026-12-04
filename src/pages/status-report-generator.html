@@ -1,0 +1,92 @@
+title: Free project status report generator · Juncta
+description: Fill in the facts and get a clean project status report, PRINCE2 highlight report or client update email, checked for the usual mistakes. Free, no sign-up, and nothing you type leaves your browser.
+headline: Free project status report generator
+type: tool
+nav: guides
+---
+<section class="hero solo">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Status report generator.</h1>
+      <p class="lead">Fill in the facts. Get a clean status report, PRINCE2 highlight report or client email, checked for the mistakes that make sponsors stop reading. Nothing you type leaves your browser.</p>
+      <div class="actions"><button class="btn ghost sm" type="button" id="rt-example">Fill in an example</button><button class="mini" type="button" id="rt-clear">Clear</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap">
+    <form class="form" id="rt" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>The project</legend>
+        <div class="row2">
+          <div class="field"><label for="rt-name">Project</label><input id="rt-name" name="name" placeholder="Harbour Street fit-out"></div>
+          <div class="field"><label for="rt-format">Format</label>
+            <select id="rt-format" name="format">
+              <option value="status">Project status report</option>
+              <option value="highlight">PRINCE2 highlight report</option>
+              <option value="email">Client update email</option>
+            </select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="rt-period">Period</label><input id="rt-period" name="period" placeholder="Week 14, 10 to 14 Feb"></div>
+          <div class="field"><label for="rt-by">Prepared by</label><input id="rt-by" name="by" placeholder="Your name, role"></div>
+        </div>
+        <div class="field"><label for="rt-to">Sent to</label><input id="rt-to" name="to" placeholder="Priya (client sponsor), steering group"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Status</legend>
+        <div class="rag">
+          <div class="field"><label for="rt-overall">Overall</label><select id="rt-overall" name="overall"><option value="">–</option><option>Green</option><option>Amber</option><option>Red</option></select></div>
+          <div class="field"><label for="rt-sched">Schedule</label><select id="rt-sched" name="sched"><option value="">–</option><option>Green</option><option>Amber</option><option>Red</option></select></div>
+          <div class="field"><label for="rt-cost">Cost</label><select id="rt-cost" name="cost"><option value="">–</option><option>Green</option><option>Amber</option><option>Red</option></select></div>
+          <div class="field"><label for="rt-scope">Scope</label><select id="rt-scope" name="scope"><option value="">–</option><option>Green</option><option>Amber</option><option>Red</option></select></div>
+        </div>
+        <div class="field"><label for="rt-summary">In one line</label><textarea id="rt-summary" name="summary" rows="2" placeholder="The sentence your sponsor would repeat to their boss."></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What happened, what's next</legend>
+        <div class="field"><label for="rt-decisions">Decisions needed from the reader</label><textarea id="rt-decisions" name="decisions" rows="2" placeholder="One per line. Approve alternative supplier (+£2,400) by Fri 21 Feb"></textarea></div>
+        <div class="field"><label for="rt-done">Done this period</label><textarea id="rt-done" name="done" rows="3" placeholder="One per line. Outcomes, not activity."></textarea></div>
+        <div class="field"><label for="rt-next">Next period</label><textarea id="rt-next" name="next" rows="3" placeholder="One per line."></textarea></div>
+        <div class="field"><label for="rt-dates">Key dates</label><textarea id="rt-dates" name="dates" rows="3" placeholder="Milestone | baseline | forecast&#10;Practical completion | 6 Mar | 13 Mar"></textarea><span class="hint">One per line: milestone | baseline | forecast</span></div>
+        <div class="field"><label for="rt-risks">Top risks and issues</label><textarea id="rt-risks" name="risks" rows="3" placeholder="What | owner | action&#10;Joinery supplier backlog | Sam | alternative quote attached"></textarea><span class="hint">One per line: what | owner | action</span></div>
+        <div class="field"><label for="rt-changes">Changes since last report</label><textarea id="rt-changes" name="changes" rows="2" placeholder="Extra data points, meeting room 3 (+£650), agreed by Priya 12 Feb"></textarea></div>
+      </fieldset>
+    </form>
+
+    <div class="out" aria-live="polite">
+      <div class="paper" id="rt-paper"></div>
+      <div class="actions">
+        <button class="btn sm" type="button" id="rt-copy-html">Copy for email</button>
+        <button class="mini" type="button" id="rt-copy-text">Copy as text</button>
+        <button class="mini" type="button" id="rt-print">Print or save as PDF</button>
+      </div>
+      <div>
+        <p class="tag" style="margin-bottom:10px">Have you thought about…</p>
+        <ul class="checks" id="rt-checks"></ul>
+      </div>
+      <div class="aside">
+        <p class="tag">Or don't write it at all</p>
+        <p>Juncta keeps the project record from what your team tells it, and drafts this report from what is true today, in your format. You check it and send it.</p>
+        <div class="actions"><a class="btn sm" href="start.html?for=pm">Start your trial</a><a class="mini" href="project-status-report-template.html">How to write a good one</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="secthead"><p class="eyebrow">About this tool</p><h2 class="mid">Questions people ask</h2></div>
+    <div class="prose faq" style="max-width:52em">
+      <details><summary>Is the status report generator free?</summary><p>Yes. No sign-up and no limits. It runs entirely in your browser and nothing you type is sent to Juncta or anyone else.</p></details>
+      <details><summary>What formats can it produce?</summary><p>A one-page project status report, a PRINCE2 highlight report, and a shorter client update email. Copy it formatted for email, as plain text, or save it as a PDF.</p></details>
+      <details><summary>What does it check?</summary><p>The common mistakes: an overall green while part of the project is amber or red, a red with no decision asked of the reader, decisions with no date, risks with no owner, activity in place of outcomes, dates that moved without a recorded change, and summaries that are too long.</p></details>
+      <details><summary>Does it save my report?</summary><p>Your last report is kept in this browser only, so it is there when you come back next week. Use Clear to remove it.</p></details>
+    </div>
+  </div>
+</section>
+<script src="assets/report-tool.js" defer></script>

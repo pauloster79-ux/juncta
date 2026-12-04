@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://juncta.ai/about</loc></url>
+  <url><loc>https://juncta.ai/change-request-template</loc></url>
   <url><loc>https://juncta.ai/client-projects</loc></url>
+  <url><loc>https://juncta.ai/guides</loc></url>
   <url><loc>https://juncta.ai/</loc></url>
   <url><loc>https://juncta.ai/pmo</loc></url>
+  <url><loc>https://juncta.ai/portfolio-status-report-template</loc></url>
   <url><loc>https://juncta.ai/pricing</loc></url>
+  <url><loc>https://juncta.ai/prince2-highlight-report-template</loc></url>
+  <url><loc>https://juncta.ai/project-delivery-playbook</loc></url>
+  <url><loc>https://juncta.ai/project-handover-checklist</loc></url>
   <url><loc>https://juncta.ai/project-managers</loc></url>
+  <url><loc>https://juncta.ai/project-status-report-template</loc></url>
+  <url><loc>https://juncta.ai/raid-log-template</loc></url>
   <url><loc>https://juncta.ai/sectors</loc></url>
   <url><loc>https://juncta.ai/security</loc></url>
   <url><loc>https://juncta.ai/start</loc></url>
+  <url><loc>https://juncta.ai/status-report-generator</loc></url>
   <url><loc>https://juncta.ai/whats-new</loc></url>
 </urlset>
