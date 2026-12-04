@@ -16,7 +16,9 @@
 - [Project handover checklist](https://juncta.ai/project-handover-checklist): 25 handover questions and a first-30-days plan for interim PMs
 - [Project delivery playbook](https://juncta.ai/project-delivery-playbook): how a founder writes down how the company runs a job
 
-## Free tool
+## Free tools (small versions of what Juncta does)
+- [Change impact calculator](https://juncta.ai/change-impact-calculator): plan + requested change -> knock-on dates, cost, people clashes, three options and a draft change request
+- [Playbook builder](https://juncta.ai/playbook-builder): a scripted version of Juncta's discovery; asks how you run a job and writes a one-page delivery playbook
 - [Status report generator](https://juncta.ai/status-report-generator): status report, PRINCE2 highlight report or client email, checked for common mistakes; runs in the browser
 
 ## More

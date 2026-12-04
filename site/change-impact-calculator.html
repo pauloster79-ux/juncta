@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Change impact calculator: what does this change really cost? · Juncta</title>
+<meta name="description" content="Free project change impact calculator. Put in a simple plan and the change the client asked for, and see what it does to every date, the cost and each person's workload, with three options and a draft change request. Runs in your browser.">
+<meta name="theme-color" content="#17191D">
+<link rel="canonical" href="https://juncta.ai/change-impact-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juncta">
+<meta property="og:title" content="Change impact calculator: what does this change really cost? · Juncta">
+<meta property="og:description" content="Free project change impact calculator. Put in a simple plan and the change the client asked for, and see what it does to every date, the cost and each person's workload, with three options and a draft change request. Runs in your browser.">
+<meta property="og:url" content="https://juncta.ai/change-impact-calculator">
+<meta property="og:image" content="https://juncta.ai/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Change impact calculator", "url": "https://juncta.ai/change-impact-calculator", "description": "Free project change impact calculator. Put in a simple plan and the change the client asked for, and see what it does to every date, the cost and each person's workload, with three options and a draft change request. Runs in your browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "Juncta", "url": "https://juncta.ai"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the change impact calculator work?", "acceptedAnswer": {"@type": "Answer", "text": "It schedules your plan in working days, Monday to Friday, then adds the change after the task you choose and works every later date out again. It compares the two plans for the finish date, any fixed date you care about, the cost and each person's days, and sets out three options."}}, {"@type": "Question", "name": "What are the three options?", "acceptedAnswer": {"@type": "Answer", "text": "Do it as asked, in sequence; do it alongside, with someone else, so later dates don't move; or do it after handover as a phase 2. Each shows its finish date and cost."}}, {"@type": "Question", "name": "Is my plan sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser. Your last plan is kept in this browser only, so it is there when you come back."}}, {"@type": "Question", "name": "Does it count bank holidays?", "acceptedAnswer": {"@type": "Answer", "text": "No, only weekends. Juncta itself works from each person's real calendar."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Juncta home"><svg width="30" height="14" viewBox="0 0 24.92 11.76" aria-hidden="true"><path d="M0,0H11.76V4.116H8.232V7.644H11.76V11.76H0Z" fill="#F0855C"/><path d="M13.16,0V4.116H16.688V0H24.92V11.76H16.688V7.644H13.16V11.76Z" fill="#F0855C"/></svg><span class="wordmark">JUNCTA</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="client-projects.html">Client projects</a>
+      <a href="project-managers.html">Project managers</a>
+      <a href="pmo.html">Portfolios</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="security.html">Security</a>
+      <a class="btn sm" href="start.html">Start your trial</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Free tool · No sign-up · A small taste of Juncta</p>
+      <h1>"Can we just add…?" Here's what it really costs.</h1>
+      <p class="lead">Put in a simple plan and the change you've been asked for. See what it does to every date after it, the cost and each person's workload, with three options and a change request ready to send.</p>
+      <div class="actions"><button class="btn ghost sm" type="button" id="ci-example">Fill in an example</button><button class="mini" type="button" id="ci-clear">Clear</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap">
+    <form class="form" id="ci" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>The plan as agreed</legend>
+        <div class="row2">
+          <div class="field"><label for="ci-name">Project</label><input id="ci-name" name="name" placeholder="Northgate website"></div>
+          <div class="field"><label for="ci-start">Start date</label><input id="ci-start" name="start" type="date"></div>
+        </div>
+        <div class="field"><label for="ci-plan">Stages or tasks, in order</label>
+          <textarea id="ci-plan" name="plan" rows="7" placeholder="Task | working days | after | who | £ per day&#10;Discovery | 5 | | Lena | 650&#10;Design routes | 10 | Discovery | Ana | 550"></textarea>
+          <span class="hint">One per line: task | working days | after which task (blank = the line above; "start" = from the start) | who | £ per day</span></div>
+        <div class="row2">
+          <div class="field"><label for="ci-deadline">Fixed date that matters (optional)</label><input id="ci-deadline" name="deadline" type="date"></div>
+          <div class="field"><label for="ci-deadlinename">What happens then</label><input id="ci-deadlinename" name="deadlinename" placeholder="Board presentation"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The change you've been asked for</legend>
+        <div class="field"><label for="ci-what">What they asked</label><input id="ci-what" name="what" placeholder="A fourth homepage design route"></div>
+        <div class="row2">
+          <div class="field"><label for="ci-days">Extra working days</label><input id="ci-days" name="days" type="number" min="0" step="0.5" inputmode="decimal"></div>
+          <div class="field"><label for="ci-after">It comes after</label><select id="ci-after" name="after"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="ci-who">Who would do it</label><input id="ci-who" name="who" list="ci-people" placeholder="Ana"><datalist id="ci-people"></datalist></div>
+          <div class="field"><label for="ci-rate">£ per day</label><input id="ci-rate" name="rate" type="number" min="0" inputmode="decimal"></div>
+        </div>
+        <div class="field"><label for="ci-alt">Who else could do it, if anyone</label><input id="ci-alt" name="alt" list="ci-people" placeholder="Optional: a second designer"></div>
+      </fieldset>
+    </form>
+
+    <div class="out" aria-live="polite">
+      <div class="scene">
+        <div class="talk" id="ci-talk"></div>
+      </div>
+      <div class="tblwrap"><table class="tbl" id="ci-table"></table></div>
+      <div class="tpl">
+        <div class="bar"><span class="tag">Change request, ready to send</span><button class="mini" type="button" data-copy="ci-cr">Copy</button></div>
+        <pre id="ci-cr"></pre>
+      </div>
+      <div class="aside">
+        <p class="tag">This is the small version</p>
+        <p>Juncta does this from the live project record: the tasks, people and rates it already holds, and your company's rules on who signs off what. You tell it what the client asked for. It works out the rest and moves the plan only once someone says yes.</p>
+        <div class="actions"><a class="btn sm" href="start.html">Start your trial</a><a class="mini" href="change-request-template.html">How to raise a change well</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="secthead"><p class="eyebrow">About this tool</p><h2 class="mid">Questions people ask</h2></div>
+    <div class="prose faq" style="max-width:52em">
+      <details><summary>How does the change impact calculator work?</summary><p>It schedules your plan in working days, Monday to Friday, then adds the change after the task you choose and works every later date out again. It compares the two plans for the finish date, any fixed date you care about, the cost and each person's days, and sets out three options.</p></details>
+      <details><summary>What are the three options?</summary><p>Do it as asked, in sequence; do it alongside, with someone else, so later dates don't move; or do it after handover as a phase 2. Each shows its finish date and cost.</p></details>
+      <details><summary>Is my plan sent anywhere?</summary><p>No. Everything runs in your browser. Your last plan is kept in this browser only, so it is there when you come back.</p></details>
+      <details><summary>Does it count bank holidays?</summary><p>No, only weekends. Juncta itself works from each person's real calendar.</p></details>
+    </div>
+  </div>
+</section>
+<script src="assets/change-tool.js" defer></script>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" aria-label="Juncta home"><svg width="30" height="14" viewBox="0 0 24.92 11.76" aria-hidden="true"><path d="M0,0H11.76V4.116H8.232V7.644H11.76V11.76H0Z" fill="#F0855C"/><path d="M13.16,0V4.116H16.688V0H24.92V11.76H16.688V7.644H13.16V11.76Z" fill="#F0855C"/></svg><span class="wordmark">JUNCTA</span></a>
+      <p class="line">The project mind. Tell it what happened. Ask it where things stand.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="client-projects.html">For client projects</a></li>
+        <li><a href="project-managers.html">For project managers</a></li>
+        <li><a href="pmo.html">For portfolios</a></li>
+        <li><a href="sectors.html">Sectors</a></li>
+        <li><a href="guides.html">Guides and templates</a></li>
+        <li><a href="guides.html#tools">Free tools</a></li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="start.html">Start your trial</a></li>
+        <li><a href="https://app.juncta.ai">Sign in</a></li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="start.html?for=security">Contact</a></li>
+      </ul>
+    </div>
+    <div class="small">
+      <span>© 2026 Juncta. Part of Holwen. <em class="gap">Registered name, company number and address to fill.</em></span>
+      <span>The people, companies and figures in the examples are made up.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

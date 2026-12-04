@@ -389,3 +389,4 @@ p.gap{padding:10px 14px;max-width:60em}
 }
 .hero.solo:has(+ .guide) .wrap,.hero.solo:has(+ .tool) .wrap{max-width:1160px}
 .hero.solo:has(+ .guide) h1,.hero.solo:has(+ .tool) h1{max-width:15em}
+#ci-table{min-width:0}

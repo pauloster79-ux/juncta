@@ -53,6 +53,7 @@ Pages written to be found in search and quoted by AI answers. Each is a normal p
 
 - `guides.html`: index
 - `project-status-report-template`, `prince2-highlight-report-template`, `portfolio-status-report-template`, `raid-log-template`, `change-request-template`, `project-handover-checklist`, `project-delivery-playbook`
+- `change-impact-calculator` (script `site/assets/change-tool.js`) and `playbook-builder` (`site/assets/playbook-tool.js`): browser-only demos of Juncta working out a change and running discovery
 - `status-report-generator`: free tool, script in `site/assets/report-tool.js`, runs in the browser only (localStorage), sends GA events `tool_example`, `tool_copy_text`, `tool_copy_html`, `tool_print` when GA is on
 - `site/llms.txt`: plain summary of Juncta and the guides for AI crawlers
 
