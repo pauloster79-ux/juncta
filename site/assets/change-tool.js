@@ -11,7 +11,7 @@
   function parse(s){ var p = (s || '').split('-'); return p.length === 3 ? new Date(+p[0], p[1]-1, +p[2], 12) : null; }
   var EXAMPLE = {
     name:'Northgate website', start:nextMonday(),
-    plan:'Discovery | 5 | start | Lena | 650\nDesign routes | 10 | | Ana | 550\nBoard presentation prep | 3 | | Lena | 650\nDesign sign-off | 2 | | Lena | 650\nBuild | 20 | | Tom | 600\nContent load | 5 | Design sign-off | Ana | 550\nTesting | 5 | Build, Content load | Tom | 600\nLaunch | 1 | | Tom | 600',
+    plan:'Discovery | 5 | start | Lena | 650\nDesign routes | 10 | | Ana | 550\nBoard presentation prep | 3 | | Lena | 650\nDesign sign-off | 2 | | Lena | 650\nBuild | 20 | | Ravi | 600\nContent load | 5 | Design sign-off | Ana | 550\nTesting | 5 | Build, Content load | Ravi | 600\nLaunch | 1 | | Ravi | 600',
     deadline:'', deadlinename:'Launch date promised to the client',
     what:'A fourth homepage design route, "more editorial"', days:'3.5', after:'Design routes', who:'Ana', rate:'550', alt:'Sol'
   };

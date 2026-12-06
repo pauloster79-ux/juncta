@@ -138,8 +138,8 @@
 
   /* home page: specific project things flow into the mind, and answers flow out.
      Each thing going in is marked by kind: people (circle), process (diamond), data (square). */
-  var IN = [['Task update','d'],['Call with the client','c'],['New risk','d'],['Stage 2 check','p'],['Change request','d'],['Priya is away','c'],['Supplier date slips','d'],['Sign-off step','p'],['New team member','c'],['Invoice in','d'],['Report format','p'],['Cost update','d']];
-  var OUT = ['Status report','Options to choose','Plan updated','Next step for Priya','Risk flagged','Where things stand','Monday summary','Change costed'];
+  var IN = [['Task update','d'],['Call with the client','c'],['New risk','d'],['Stage 2 check','p'],['Change request','d'],['Leah is away','c'],['Supplier date slips','d'],['Sign-off step','p'],['New team member','c'],['Invoice in','d'],['Report format','p'],['Cost update','d']];
+  var OUT = ['Status report','Options to choose','Plan updated','Next step for Leah','Risk flagged','Where things stand','Monday summary','Change costed'];
   var items = [], laneT = {i:[-9,-9,-9,-9,-9], o:[-9,-9,-9,-9,-9]}, nIn = 0, nOut = 0, tIn = .3, tOut = 2.4, LIFE = 4.2;
   function kglyph(k,x,y,r){ ctx.beginPath(); if(k==='d') ctx.rect(x-r,y-r,2*r,2*r); else if(k==='p'){ ctx.moveTo(x,y-r*1.35); ctx.lineTo(x+r*1.35,y); ctx.lineTo(x,y+r*1.35); ctx.lineTo(x-r*1.35,y); ctx.closePath(); } else ctx.arc(x,y,r*1.1,0,6.2832); ctx.fill(); }
   function spawn(dir,t,age){
