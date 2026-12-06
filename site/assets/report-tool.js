@@ -7,15 +7,15 @@
   var F = ['name','format','period','by','to','overall','sched','cost','scope','summary','decisions','done','next','dates','risks','changes'];
 
   var EXAMPLE = {
-    name:'Harbour Street fit-out', format:'status', period:'Week 14, 10 to 14 February', by:'Sam Okafor, project manager',
-    to:'Priya Shah (client sponsor)', overall:'Amber', sched:'Amber', cost:'Green', scope:'Green',
+    name:'Harbour Street fit-out', format:'status', period:'Week 14, 10 to 14 February', by:'Nina Okafor, project manager',
+    to:'Leah Marsh (client sponsor)', overall:'Amber', sched:'Amber', cost:'Green', scope:'Green',
     summary:'On budget, but handover moves from 6 to 13 March unless we confirm the joinery supplier by Friday.',
     decisions:'Approve the alternative joinery supplier (+£2,400) by Fri 21 Feb',
     done:'First-fix electrics signed off by building control\nMeeting room glazing installed',
     next:'Second-fix electrics complete (Wed)\nFlooring starts on level 2 (Thu)',
     dates:'Joinery install | 24 Feb | 24 Feb\nPractical completion | 6 Mar | 6 Mar',
-    risks:'Original joinery supplier has a 3-week backlog | Sam | alternative quote attached',
-    changes:'Extra data points in meeting room 3 (+£650), agreed by Priya 12 Feb'
+    risks:'Original joinery supplier has a 3-week backlog | Nina | alternative quote attached',
+    changes:'Extra data points in meeting room 3 (+£650), agreed by Leah 12 Feb'
   };
 
   function val(k){ var el = form.elements[k]; return el ? el.value.trim() : ''; }
